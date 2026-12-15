@@ -9,6 +9,7 @@ const validEnvSource: NodeJS.ProcessEnv = {
   JWT_ACCESS_SECRET: 'c'.repeat(32),
   JWT_ACCESS_TTL: '15m',
   REFRESH_TOKEN_TTL_DAYS: '30',
+  NOTIFICATION_LEAD_MINUTES: '20',
 };
 
 describe('loadEnv', () => {
@@ -22,6 +23,7 @@ describe('loadEnv', () => {
       JWT_ACCESS_SECRET: 'c'.repeat(32),
       JWT_ACCESS_TTL: '15m',
       REFRESH_TOKEN_TTL_DAYS: 30,
+      NOTIFICATION_LEAD_MINUTES: 20,
     });
   });
 
@@ -36,6 +38,7 @@ describe('loadEnv', () => {
     expect(env.PORT).toBe(3000);
     expect(env.JWT_ACCESS_TTL).toBe('15m');
     expect(env.REFRESH_TOKEN_TTL_DAYS).toBe(30);
+    expect(env.NOTIFICATION_LEAD_MINUTES).toBe(15);
   });
 
   it('fails fast when required variables are missing or malformed without leaking secret values', () => {

@@ -2,14 +2,18 @@ import 'dotenv/config';
 import { buildApp } from './app.js';
 import { loadEnv } from './config/env.js';
 import { createDb } from './db/index.js';
+import { startNotificationScheduler } from './jobs/notification.scheduler.js';
 import { DrizzleAuthRepository } from './repositories/auth.repository.js';
 import { DrizzleHouseholdRepository } from './repositories/household.repository.js';
+import { DrizzleNotificationRepository } from './repositories/notification.repository.js';
 import { DrizzlePushTokenRepository } from './repositories/push-token.repository.js';
 import { DrizzleTaskRepository } from './repositories/task.repository.js';
 import { AuthService } from './services/auth.service.js';
 import { CryptoService } from './services/crypto.service.js';
+import { ExpoPushProvider } from './services/expo-push.provider.js';
 import { HouseholdService } from './services/household.service.js';
 import { JwtService } from './services/jwt.service.js';
+import { NotificationService } from './services/notification.service.js';
 import { PasswordService } from './services/password.service.js';
 import { PushTokenService } from './services/push-token.service.js';
 import { TaskService } from './services/task.service.js';
@@ -42,9 +46,19 @@ const app = buildApp({
   jwtService,
 });
 
+const notificationRepository = new DrizzleNotificationRepository(db);
+const expoPushProvider = new ExpoPushProvider();
+const notificationService = new NotificationService(
+  notificationRepository,
+  expoPushProvider,
+  env.NOTIFICATION_LEAD_MINUTES,
+  app.log,
+);
+
 const server = app
   .listen({ port: env.PORT, host: '0.0.0.0' })
   .then(() => {
+    startNotificationScheduler(notificationService, app.log);
     app.log.info(`Dwellio API running on port ${env.PORT}`);
   });
 
