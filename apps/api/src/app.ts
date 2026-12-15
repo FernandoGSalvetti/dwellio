@@ -1,12 +1,14 @@
-import Fastify from 'fastify';
+import Fastify, { type FastifyInstance } from 'fastify';
+import { registerErrorHandler } from './plugins/error-handler.js';
 import { baseRoutes } from './route.js';
 
-export const buildApp = () => {
-    const app = Fastify({
-        logger: true,
-    });
-    app.register(baseRoutes);
-    return app;
-}
+export const buildApp = (): FastifyInstance => {
+  const app = Fastify({
+    logger: true,
+  });
 
-export const app = buildApp();
+  registerErrorHandler(app);
+  app.register(baseRoutes);
+
+  return app;
+};
