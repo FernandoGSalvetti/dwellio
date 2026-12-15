@@ -11,5 +11,8 @@
     "test:run": "npm run test:run --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "coverage:api": "npm run coverage -w dwellio-api"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
   }
 }

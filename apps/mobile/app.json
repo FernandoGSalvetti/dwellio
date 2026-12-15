@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Dwellio",
+    "slug": "dwellio",
+    "scheme": "dwellio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-localization",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
