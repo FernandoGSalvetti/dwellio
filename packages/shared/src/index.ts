@@ -7,3 +7,22 @@ export {
   uuidSchema,
   nonEmptyStringSchema,
 } from './dtos/common.dto.js';
+export {
+  passwordSchema,
+  registerSchema,
+  loginSchema,
+  refreshTokenSchema,
+  logoutSchema,
+  registerPushTokenSchema,
+} from './dtos/auth.dto.js';
+export type {
+  RegisterInput,
+  LoginInput,
+  RefreshTokenInput,
+  LogoutInput,
+  RegisterPushTokenInput,
+  AuthUserDto,
+  AuthTokensResponseDto,
+  AuthSessionResponseDto,
+  PushTokenResponseDto,
+} from './dtos/auth.dto.js';
