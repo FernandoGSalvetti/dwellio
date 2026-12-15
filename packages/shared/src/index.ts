@@ -37,3 +37,16 @@ export type {
   HouseholdDto,
   InviteCodeResponseDto,
 } from './dtos/household.dto.js';
+export {
+  createTaskSchema,
+  updateTaskSchema,
+  listTasksQuerySchema,
+  taskIdParamsSchema,
+} from './dtos/task.dto.js';
+export type {
+  CreateTaskInput,
+  UpdateTaskInput,
+  ListTasksQuery,
+  TaskIdParams,
+  TaskDto,
+} from './dtos/task.dto.js';
