@@ -4,7 +4,9 @@ import {
   ErrorCode,
   applyInviteSchema,
   createHomeSchema,
+  createTaskSchema,
   emailSchema,
+  listTasksQuerySchema,
   loginSchema,
   logoutSchema,
   nonEmptyStringSchema,
@@ -12,6 +14,8 @@ import {
   refreshTokenSchema,
   registerPushTokenSchema,
   registerSchema,
+  taskIdParamsSchema,
+  updateTaskSchema,
   uuidSchema,
 } from './index.js';
 
@@ -112,5 +116,27 @@ describe('@dwellio/shared', () => {
     expect(applyInviteSchema.parse({ inviteCode: '  a7k9m2p4  ' })).toEqual({
       inviteCode: 'A7K9M2P4',
     });
+  });
+
+  it('validates task schemas', () => {
+    const validUuid = '550e8400-e29b-41d4-a716-446655440000';
+    expect(
+      createTaskSchema.parse({
+        title: '  Take out trash ',
+        dueAt: '2026-12-16T18:00:00.000Z',
+        assignedToUserId: validUuid,
+      }),
+    ).toEqual({
+      title: 'Take out trash',
+      dueAt: '2026-12-16T18:00:00.000Z',
+      assignedToUserId: validUuid,
+    });
+
+    expect(updateTaskSchema.parse({ completed: true })).toEqual({ completed: true });
+    expect(() => updateTaskSchema.parse({})).toThrow();
+    expect(listTasksQuerySchema.parse({ assignedTo: 'me' })).toEqual({
+      assignedTo: 'me',
+    });
+    expect(taskIdParamsSchema.parse({ id: validUuid })).toEqual({ id: validUuid });
   });
 });
