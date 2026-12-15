@@ -1,0 +1,45 @@
+{
+  "brand": "Dwellio",
+  "common": {
+    "signOut": "Sair",
+    "signOutAccount": "Sair da conta",
+    "loading": "Carregando...",
+    "unexpectedError": "Ocorreu um erro inesperado. Tente novamente."
+  },
+  "auth": {
+    "loginTitle": "Entrar na sua conta",
+    "loginSubtitle": "Organize as tarefas da casa sem perder nada no grupo.",
+    "registerTitle": "Criar conta",
+    "registerSubtitle": "Leva menos de 1 minuto para começar.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu nome",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "voce@dwellio.app",
+    "passwordLabel": "Senha",
+    "passwordMinLabel": "Senha (mín. 8 caracteres)",
+    "passwordPlaceholder": "••••••••",
+    "loginAction": "Entrar",
+    "registerAction": "Criar conta",
+    "noAccount": "Ainda não tem conta?",
+    "hasAccount": "Já tem conta?",
+    "invalidCredentials": "Credenciais inválidas. Verifique e-mail e senha.",
+    "emailAlreadyUsed": "Este e-mail já está cadastrado.",
+    "validationError": "Verifique os campos informados."
+  },
+  "home": {
+    "setupTitle": "Sua casa no Dwellio",
+    "setupSubtitle": "Crie uma casa nova ou entre usando o código de convite.",
+    "tabCreate": "Criar casa",
+    "tabJoin": "Tenho um código",
+    "nameLabel": "Nome da casa",
+    "namePlaceholder": "Ex.: Casa Salvetti",
+    "createAction": "Criar casa",
+    "inviteCodeLabel": "Código de convite",
+    "inviteCodePlaceholder": "A7K9M2P4",
+    "joinAction": "Entrar na casa",
+    "invalidInviteCode": "Código de convite inválido.",
+    "alreadyInHome": "Você já pertence a uma casa.",
+    "connectedSubtitle": "Você está conectado à sua casa.",
+    "membersTitle": "Membros ({{count}})"
+  }
+}

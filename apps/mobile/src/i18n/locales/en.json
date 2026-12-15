@@ -1,0 +1,45 @@
+{
+  "brand": "Dwellio",
+  "common": {
+    "signOut": "Sign out",
+    "signOutAccount": "Sign out of account",
+    "loading": "Loading...",
+    "unexpectedError": "Something went wrong. Please try again."
+  },
+  "auth": {
+    "loginTitle": "Sign in to your account",
+    "loginSubtitle": "Coordinate household chores without losing track in chat.",
+    "registerTitle": "Create account",
+    "registerSubtitle": "Takes less than a minute to get started.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Your name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@dwellio.app",
+    "passwordLabel": "Password",
+    "passwordMinLabel": "Password (min. 8 characters)",
+    "passwordPlaceholder": "••••••••",
+    "loginAction": "Sign in",
+    "registerAction": "Create account",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "invalidCredentials": "Invalid credentials. Check your email and password.",
+    "emailAlreadyUsed": "This email is already registered.",
+    "validationError": "Please check the highlighted fields."
+  },
+  "home": {
+    "setupTitle": "Your home on Dwellio",
+    "setupSubtitle": "Create a new household or join using an invite code.",
+    "tabCreate": "Create home",
+    "tabJoin": "Have a code",
+    "nameLabel": "Home name",
+    "namePlaceholder": "e.g., Salvetti Home",
+    "createAction": "Create home",
+    "inviteCodeLabel": "Invite code",
+    "inviteCodePlaceholder": "A7K9M2P4",
+    "joinAction": "Join home",
+    "invalidInviteCode": "Invalid invite code.",
+    "alreadyInHome": "You already belong to a household.",
+    "connectedSubtitle": "You are connected to your household.",
+    "membersTitle": "Members ({{count}})"
+  }
+}
