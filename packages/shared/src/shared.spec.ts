@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   AppError,
   ErrorCode,
+  applyInviteSchema,
+  createHomeSchema,
   emailSchema,
   loginSchema,
   logoutSchema,
@@ -99,5 +101,16 @@ describe('@dwellio/shared', () => {
     expect(
       registerPushTokenSchema.parse({ expoPushToken: 'ExponentPushToken[abc]' }),
     ).toEqual({ expoPushToken: 'ExponentPushToken[abc]' });
+  });
+
+  it('validates household schemas and normalizes inviteCode to uppercase', () => {
+    expect(createHomeSchema.parse({ name: '  Casa Salvetti  ' })).toEqual({
+      name: 'Casa Salvetti',
+    });
+    expect(() => createHomeSchema.parse({ name: '   ' })).toThrow();
+
+    expect(applyInviteSchema.parse({ inviteCode: '  a7k9m2p4  ' })).toEqual({
+      inviteCode: 'A7K9M2P4',
+    });
   });
 });

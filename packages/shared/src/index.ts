@@ -26,3 +26,14 @@ export type {
   AuthSessionResponseDto,
   PushTokenResponseDto,
 } from './dtos/auth.dto.js';
+export {
+  createHomeSchema,
+  applyInviteSchema,
+} from './dtos/household.dto.js';
+export type {
+  CreateHomeInput,
+  ApplyInviteInput,
+  HouseholdMemberDto,
+  HouseholdDto,
+  InviteCodeResponseDto,
+} from './dtos/household.dto.js';

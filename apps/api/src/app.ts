@@ -2,14 +2,17 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { registerErrorHandler } from './plugins/error-handler.js';
 import { baseRoutes } from './route.js';
 import { createAuthRoutes } from './routes/auth.routes.js';
+import { createHouseholdRoutes } from './routes/household.routes.js';
 import { createPushTokenRoutes } from './routes/push-token.routes.js';
 import type { AuthService } from './services/auth.service.js';
+import type { HouseholdService } from './services/household.service.js';
 import type { JwtService } from './services/jwt.service.js';
 import type { PushTokenService } from './services/push-token.service.js';
 
 export interface AppDependencies {
   authService?: AuthService;
   pushTokenService?: PushTokenService;
+  householdService?: HouseholdService;
   jwtService?: JwtService;
 }
 
@@ -27,6 +30,10 @@ export const buildApp = (deps: AppDependencies = {}): FastifyInstance => {
 
   if (deps.pushTokenService !== undefined && deps.jwtService !== undefined) {
     app.register(createPushTokenRoutes(deps.pushTokenService, deps.jwtService));
+  }
+
+  if (deps.householdService !== undefined && deps.jwtService !== undefined) {
+    app.register(createHouseholdRoutes(deps.householdService, deps.jwtService));
   }
 
   return app;
