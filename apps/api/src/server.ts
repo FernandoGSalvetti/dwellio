@@ -3,9 +3,11 @@ import { buildApp } from './app.js';
 import { loadEnv } from './config/env.js';
 import { createDb } from './db/index.js';
 import { DrizzleAuthRepository } from './repositories/auth.repository.js';
+import { DrizzleHouseholdRepository } from './repositories/household.repository.js';
 import { DrizzlePushTokenRepository } from './repositories/push-token.repository.js';
 import { AuthService } from './services/auth.service.js';
 import { CryptoService } from './services/crypto.service.js';
+import { HouseholdService } from './services/household.service.js';
 import { JwtService } from './services/jwt.service.js';
 import { PasswordService } from './services/password.service.js';
 import { PushTokenService } from './services/push-token.service.js';
@@ -25,8 +27,10 @@ const authService = new AuthService({
 });
 const pushTokenRepository = new DrizzlePushTokenRepository(db);
 const pushTokenService = new PushTokenService(pushTokenRepository);
+const householdRepository = new DrizzleHouseholdRepository(db);
+const householdService = new HouseholdService(householdRepository, cryptoService);
 
-const app = buildApp({ authService, pushTokenService, jwtService });
+const app = buildApp({ authService, pushTokenService, householdService, jwtService });
 
 const server = app
   .listen({ port: env.PORT, host: '0.0.0.0' })
