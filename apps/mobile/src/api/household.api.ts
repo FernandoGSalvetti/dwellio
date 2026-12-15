@@ -2,6 +2,7 @@ import type {
   ApplyInviteInput,
   CreateHomeInput,
   HouseholdDto,
+  InviteCodeResponseDto,
 } from '@dwellio/shared';
 import { apiClient } from './auth.api';
 
@@ -12,6 +13,11 @@ export const householdApi = {
     apiClient.request<HouseholdDto>('/home', {
       method: 'POST',
       body: input,
+    }),
+
+  regenerateInvite: () =>
+    apiClient.request<InviteCodeResponseDto>('/home/invites', {
+      method: 'POST',
     }),
 
   applyInvite: (input: ApplyInviteInput) =>

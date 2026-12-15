@@ -3,6 +3,7 @@
   "common": {
     "signOut": "Sign out",
     "signOutAccount": "Sign out of account",
+    "back": "Back",
     "loading": "Loading...",
     "unexpectedError": "Something went wrong. Please try again."
   },
@@ -44,6 +45,26 @@
     "invalidInviteCode": "Invalid invite code.",
     "alreadyInHome": "You already belong to a household.",
     "connectedSubtitle": "You are connected to your household.",
-    "membersTitle": "Members ({{count}})"
+    "membersTitle": "Members ({{count}})",
+    "manageHome": "Home & Invite",
+    "regenerateCode": "Generate new code"
+  },
+  "tasks": {
+    "tabAll": "All",
+    "tabMine": "Mine",
+    "newTask": "+ New task",
+    "createTitle": "New task",
+    "editTitle": "Edit task",
+    "titleLabel": "Task title",
+    "titlePlaceholder": "e.g., Take out trash",
+    "assigneeLabel": "Assignee",
+    "dueLabel": "Due date (MM/DD/YYYY HH:mm)",
+    "duePlaceholder": "12/16/2026 18:00",
+    "saveAction": "Save task",
+    "deleteAction": "Delete task",
+    "completedBadge": "Completed",
+    "emptyTitle": "No tasks here yet",
+    "emptySubtitle": "Tap \"+ New task\" to create your household's first chore.",
+    "invalidDate": "Enter a valid date in MM/DD/YYYY HH:mm format."
   }
 }

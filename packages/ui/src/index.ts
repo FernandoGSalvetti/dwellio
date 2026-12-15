@@ -21,3 +21,7 @@ export { Avatar } from './components/Avatar';
 export type { AvatarProps } from './components/Avatar';
 export { LinkText } from './components/LinkText';
 export type { LinkTextProps } from './components/LinkText';
+export { ChipButton } from './components/ChipButton';
+export type { ChipButtonProps } from './components/ChipButton';
+export { TaskItemCard } from './components/TaskItemCard';
+export type { TaskItemCardProps } from './components/TaskItemCard';
