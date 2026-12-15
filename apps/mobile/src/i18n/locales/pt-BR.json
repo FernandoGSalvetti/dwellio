@@ -3,6 +3,7 @@
   "common": {
     "signOut": "Sair",
     "signOutAccount": "Sair da conta",
+    "back": "Voltar",
     "loading": "Carregando...",
     "unexpectedError": "Ocorreu um erro inesperado. Tente novamente."
   },
@@ -44,6 +45,26 @@
     "invalidInviteCode": "Código de convite inválido.",
     "alreadyInHome": "Você já pertence a uma casa.",
     "connectedSubtitle": "Você está conectado à sua casa.",
-    "membersTitle": "Membros ({{count}})"
+    "membersTitle": "Membros ({{count}})",
+    "manageHome": "Casa & Convite",
+    "regenerateCode": "Gerar novo código"
+  },
+  "tasks": {
+    "tabAll": "Todas",
+    "tabMine": "Minhas",
+    "newTask": "+ Nova tarefa",
+    "createTitle": "Nova tarefa",
+    "editTitle": "Editar tarefa",
+    "titleLabel": "Título da tarefa",
+    "titlePlaceholder": "Ex.: Tirar o lixo",
+    "assigneeLabel": "Responsável",
+    "dueLabel": "Prazo (DD/MM/AAAA HH:mm)",
+    "duePlaceholder": "16/12/2026 18:00",
+    "saveAction": "Salvar tarefa",
+    "deleteAction": "Excluir tarefa",
+    "completedBadge": "Concluída",
+    "emptyTitle": "Nenhuma tarefa por aqui",
+    "emptySubtitle": "Toque em \"+ Nova tarefa\" para criar a primeira da casa.",
+    "invalidDate": "Informe uma data válida no formato DD/MM/AAAA HH:mm."
   }
 }
