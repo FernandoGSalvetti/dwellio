@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, View } from 'react-native';
-import { tokens } from '../tokens.js';
+import { tokens } from '../tokens';
 
 export interface ScreenContainerProps {
   children: ReactNode;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { tokens } from '../tokens.js';
+import { tokens } from '../tokens';
 
 export interface CardProps {
   children: ReactNode;

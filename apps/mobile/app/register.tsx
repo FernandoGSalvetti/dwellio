@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -7,13 +6,13 @@ import { AppError, ErrorCode, registerSchema } from '@dwellio/shared';
 import {
   Button,
   ErrorBanner,
+  LinkText,
   ScreenContainer,
   TextField,
   Typography,
-  tokens,
 } from '@dwellio/ui';
-import { authApi } from '../src/api/auth.api.js';
-import { useAuthStore } from '../src/stores/auth.store.js';
+import { authApi } from '../src/api/auth.api';
+import { useAuthStore } from '../src/stores/auth.store';
 
 export default function RegisterScreen() {
   const { t } = useTranslation();
@@ -23,6 +22,7 @@ export default function RegisterScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const registerMutation = useMutation({
@@ -45,6 +45,10 @@ export default function RegisterScreen() {
 
   const handleSubmit = () => {
     setErrorMessage(null);
+    if (password !== confirmPassword) {
+      setErrorMessage(t('auth.passwordsDoNotMatch'));
+      return;
+    }
     const parsed = registerSchema.safeParse({ name, email, password });
     if (!parsed.success) {
       setErrorMessage(t('auth.validationError'));
@@ -56,12 +60,11 @@ export default function RegisterScreen() {
   return (
     <ScreenContainer
       footer={
-        <Pressable onPress={() => router.replace('/login')} style={styles.linkWrap}>
-          <Text style={styles.linkText}>
-            {t('auth.hasAccount')}{' '}
-            <Text style={styles.linkStrong}>{t('auth.loginAction')}</Text>
-          </Text>
-        </Pressable>
+        <LinkText
+          prefix={t('auth.hasAccount')}
+          actionLabel={t('auth.loginAction')}
+          onPress={() => router.replace('/login')}
+        />
       }
     >
       <Typography variant="brand">{t('brand')}</Typography>
@@ -90,6 +93,19 @@ export default function RegisterScreen() {
         onChangeText={setPassword}
         placeholder={t('auth.passwordPlaceholder')}
         secureTextEntry
+        showPasswordToggle
+        showPasswordLabel={t('auth.showPassword')}
+        hidePasswordLabel={t('auth.hidePassword')}
+      />
+      <TextField
+        label={t('auth.confirmPasswordLabel')}
+        value={confirmPassword}
+        onChangeText={setConfirmPassword}
+        placeholder={t('auth.passwordPlaceholder')}
+        secureTextEntry
+        showPasswordToggle
+        showPasswordLabel={t('auth.showPassword')}
+        hidePasswordLabel={t('auth.hidePassword')}
       />
 
       <Button
@@ -100,19 +116,3 @@ export default function RegisterScreen() {
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  linkWrap: {
-    alignItems: 'center',
-    paddingVertical: tokens.spacing.sm,
-  },
-  linkText: {
-    fontFamily: tokens.typography.fontFamily.regular,
-    fontSize: tokens.typography.size.sm,
-    color: tokens.colors.muted,
-  },
-  linkStrong: {
-    fontFamily: tokens.typography.fontFamily.bold,
-    color: tokens.colors.primary,
-  },
-});

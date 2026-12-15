@@ -10,10 +10,8 @@
       "expo-router",
       "expo-font",
       "expo-localization",
-      "expo-secure-store"
-    ],
-    "experiments": {
-      "typedRoutes": true
-    }
+      "expo-secure-store",
+      "expo-status-bar"
+    ]
   }
 }

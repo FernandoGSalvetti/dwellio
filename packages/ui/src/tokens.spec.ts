@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tokens } from './tokens.js';
+import { tokens } from './tokens';
 
 describe('@dwellio/ui tokens', () => {
   it('defines centralized colors, radius, and Montserrat typography matching ux.html', () => {

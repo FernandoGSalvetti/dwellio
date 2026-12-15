@@ -4,7 +4,7 @@ import {
   secureTokenStorage,
   type StoredTokens,
   type TokenStorage,
-} from '../lib/token-storage.js';
+} from '../lib/token-storage';
 
 export interface AuthState {
   user: AuthUserDto | null;

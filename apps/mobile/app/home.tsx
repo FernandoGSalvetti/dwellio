@@ -11,9 +11,9 @@ import {
   Typography,
   tokens,
 } from '@dwellio/ui';
-import { authApi } from '../src/api/auth.api.js';
-import { householdApi } from '../src/api/household.api.js';
-import { useAuthStore } from '../src/stores/auth.store.js';
+import { authApi } from '../src/api/auth.api';
+import { householdApi } from '../src/api/household.api';
+import { useAuthStore } from '../src/stores/auth.store';
 
 export default function HomeScreen() {
   const { t } = useTranslation();

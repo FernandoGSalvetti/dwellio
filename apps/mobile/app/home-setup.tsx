@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -12,15 +11,15 @@ import {
 import {
   Button,
   ErrorBanner,
+  LinkText,
   ScreenContainer,
   SegmentedTabs,
   TextField,
   Typography,
-  tokens,
 } from '@dwellio/ui';
-import { authApi } from '../src/api/auth.api.js';
-import { householdApi } from '../src/api/household.api.js';
-import { useAuthStore } from '../src/stores/auth.store.js';
+import { authApi } from '../src/api/auth.api';
+import { householdApi } from '../src/api/household.api';
+import { useAuthStore } from '../src/stores/auth.store';
 
 type SetupMode = 'create' | 'join';
 
@@ -98,9 +97,10 @@ export default function HomeSetupScreen() {
   return (
     <ScreenContainer
       footer={
-        <Pressable onPress={() => void handleSignOut()} style={styles.linkWrap}>
-          <Text style={styles.linkStrong}>{t('common.signOutAccount')}</Text>
-        </Pressable>
+        <LinkText
+          actionLabel={t('common.signOutAccount')}
+          onPress={() => void handleSignOut()}
+        />
       }
     >
       <Typography variant="title">{t('home.setupTitle')}</Typography>
@@ -146,15 +146,3 @@ export default function HomeSetupScreen() {
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  linkWrap: {
-    alignItems: 'center',
-    paddingVertical: tokens.spacing.sm,
-  },
-  linkStrong: {
-    fontFamily: tokens.typography.fontFamily.bold,
-    fontSize: tokens.typography.size.sm,
-    color: tokens.colors.primary,
-  },
-});

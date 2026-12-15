@@ -9,9 +9,9 @@ import {
 import { QueryClientProvider } from '@tanstack/react-query';
 import { getLocales } from 'expo-localization';
 import { Stack } from 'expo-router';
-import { initI18n } from '../src/i18n/index.js';
-import { queryClient } from '../src/lib/query-client.js';
-import { useAuthStore } from '../src/stores/auth.store.js';
+import { initI18n } from '../src/i18n/index';
+import { queryClient } from '../src/lib/query-client';
+import { useAuthStore } from '../src/stores/auth.store';
 
 const deviceLocale = getLocales()[0]?.languageTag;
 initI18n(deviceLocale);

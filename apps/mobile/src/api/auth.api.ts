@@ -4,8 +4,8 @@ import type {
   LogoutInput,
   RegisterInput,
 } from '@dwellio/shared';
-import { ApiClient } from '../lib/api-client.js';
-import { useAuthStore } from '../stores/auth.store.js';
+import { ApiClient } from '../lib/api-client';
+import { useAuthStore } from '../stores/auth.store';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 

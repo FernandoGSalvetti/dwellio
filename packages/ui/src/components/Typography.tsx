@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
-import { tokens } from '../tokens.js';
+import { tokens } from '../tokens';
 
 export type TypographyVariant =
   | 'brand'

@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { tokens } from '../tokens.js';
+import { tokens } from '../tokens';
 
 export interface AvatarProps {
   name: string;

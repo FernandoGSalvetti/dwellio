@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { StoredTokens, TokenStorage } from '../lib/token-storage.js';
+import type { StoredTokens, TokenStorage } from '../lib/token-storage';
 
-vi.mock('../lib/token-storage.js', () => ({
+vi.mock('../lib/token-storage', () => ({
   secureTokenStorage: {
     getTokens: async () => null,
     saveTokens: async () => {},
@@ -9,7 +9,7 @@ vi.mock('../lib/token-storage.js', () => ({
   },
 }));
 
-import { useAuthStore } from './auth.store.js';
+import { useAuthStore } from './auth.store';
 
 const createMemoryStorage = (): TokenStorage => {
   let stored: StoredTokens | null = null;

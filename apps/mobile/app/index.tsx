@@ -3,8 +3,8 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { AppError, ErrorCode } from '@dwellio/shared';
 import { tokens } from '@dwellio/ui';
-import { householdApi } from '../src/api/household.api.js';
-import { useAuthStore } from '../src/stores/auth.store.js';
+import { householdApi } from '../src/api/household.api';
+import { useAuthStore } from '../src/stores/auth.store';
 
 export default function IndexScreen() {
   const router = useRouter();

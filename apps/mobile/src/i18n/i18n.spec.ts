@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from './locales/en.json';
 import ptBR from './locales/pt-BR.json';
-import { initI18n, resolveLocale } from './index.js';
+import { initI18n, resolveLocale } from './index';
 
 const flattenKeys = (obj: Record<string, unknown>, prefix = ''): string[] => {
   return Object.entries(obj)

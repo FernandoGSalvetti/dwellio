@@ -1,5 +1,12 @@
-import 'dotenv/config';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 import { buildApp } from './app.js';
+
+dotenv.config();
+dotenv.config({
+  path: resolve(fileURLToPath(new URL('../../../.env', import.meta.url))),
+});
 import { loadEnv } from './config/env.js';
 import { createDb } from './db/index.js';
 import { startNotificationScheduler } from './jobs/notification.scheduler.js';
@@ -37,14 +44,16 @@ const householdRepository = new DrizzleHouseholdRepository(db);
 const householdService = new HouseholdService(householdRepository, cryptoService);
 const taskRepository = new DrizzleTaskRepository(db);
 const taskService = new TaskService(taskRepository, householdRepository);
-
 const app = buildApp({
+  corsOrigin: env.CORS_ORIGIN,
   authService,
   pushTokenService,
   householdService,
   taskService,
   jwtService,
 });
+
+console.log("Dwellio api",);
 
 const notificationRepository = new DrizzleNotificationRepository(db);
 const expoPushProvider = new ExpoPushProvider();
@@ -56,7 +65,7 @@ const notificationService = new NotificationService(
 );
 
 const server = app
-  .listen({ port: env.PORT, host: '0.0.0.0' })
+  .listen({ port: env.PORT, host: '0.0.0.0',})
   .then(() => {
     startNotificationScheduler(notificationService, app.log);
     app.log.info(`Dwellio API running on port ${env.PORT}`);

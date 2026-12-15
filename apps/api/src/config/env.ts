@@ -4,6 +4,7 @@ const HEX_64_REGEX = /^[0-9a-fA-F]{64}$/;
 
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  CORS_ORIGIN: z.string().min(1).default('http://localhost:8081'),
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
   ENCRYPTION_KEY: z
     .string()
@@ -21,7 +22,7 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-export const loadEnv = (source: NodeJS.ProcessEnv = process.env): Env => {
+export const loadEnv = (source: NodeJS. ProcessEnv = process.env): Env => {
   const result = envSchema.safeParse(source);
   if (!result.success) {
     const invalidFields = result.error.issues

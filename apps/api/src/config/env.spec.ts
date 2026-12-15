@@ -3,6 +3,7 @@ import { loadEnv } from './env.js';
 
 const validEnvSource: NodeJS.ProcessEnv = {
   PORT: '3333',
+  CORS_ORIGIN: 'http://localhost:8081,http://192.168.0.70:8081',
   DATABASE_URL: 'postgresql://dwellio:dwellio@localhost:5432/dwellio',
   ENCRYPTION_KEY: 'a'.repeat(64),
   ENCRYPTION_HMAC_KEY: 'b'.repeat(32),
@@ -17,6 +18,7 @@ describe('loadEnv', () => {
     const env = loadEnv(validEnvSource);
     expect(env).toEqual({
       PORT: 3333,
+      CORS_ORIGIN: 'http://localhost:8081,http://192.168.0.70:8081',
       DATABASE_URL: 'postgresql://dwellio:dwellio@localhost:5432/dwellio',
       ENCRYPTION_KEY: 'a'.repeat(64),
       ENCRYPTION_HMAC_KEY: 'b'.repeat(32),
@@ -36,6 +38,7 @@ describe('loadEnv', () => {
     });
 
     expect(env.PORT).toBe(3000);
+    expect(env.CORS_ORIGIN).toBe('http://localhost:8081');
     expect(env.JWT_ACCESS_TTL).toBe('15m');
     expect(env.REFRESH_TOKEN_TTL_DAYS).toBe(30);
     expect(env.NOTIFICATION_LEAD_MINUTES).toBe(15);

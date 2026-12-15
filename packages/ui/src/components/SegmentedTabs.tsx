@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { tokens } from '../tokens.js';
+import { tokens } from '../tokens';
 
 export interface SegmentedTabOption<TValue extends string> {
   value: TValue;

@@ -13,7 +13,7 @@ CREATE TABLE "households" (
 	CONSTRAINT "households_invite_code_unique" UNIQUE("invite_code")
 );
 --> statement-breakpoint
-CREATE TABLE "migration_audit" (
+CREATE TABLE IF NOT EXISTS "migration_audit" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
 	"migration_name" text NOT NULL,
 	"checksum" text NOT NULL,

@@ -4,7 +4,7 @@ import {
   type AuthTokensResponseDto,
   type SerializedAppError,
 } from '@dwellio/shared';
-import type { StoredTokens } from './token-storage.js';
+import type { StoredTokens } from './token-storage';
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 

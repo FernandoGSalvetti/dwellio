@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AppError, ErrorCode } from '@dwellio/shared';
-import { ApiClient, type FetchLike } from './api-client.js';
-import type { StoredTokens } from './token-storage.js';
+import { ApiClient, type FetchLike } from './api-client';
+import type { StoredTokens } from './token-storage';
 
 describe('ApiClient', () => {
   it('refreshes tokens once on 401 and retries original request', async () => {

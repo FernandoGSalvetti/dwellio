@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import dotenv from 'dotenv';
 import { Pool, type QueryResultRow } from 'pg';
 import { loadEnv } from '../config/env.js';
 
@@ -86,6 +87,10 @@ const isDirectExecution =
   resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isDirectExecution) {
+  dotenv.config();
+  dotenv.config({
+    path: resolve(fileURLToPath(new URL('../../../../.env', import.meta.url))),
+  });
   const env = loadEnv();
   const pool = new Pool({ connectionString: env.DATABASE_URL });
   const migrationsDir = resolve(fileURLToPath(new URL('../../drizzle', import.meta.url)));

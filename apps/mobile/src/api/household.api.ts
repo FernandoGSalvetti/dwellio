@@ -3,7 +3,7 @@ import type {
   CreateHomeInput,
   HouseholdDto,
 } from '@dwellio/shared';
-import { apiClient } from './auth.api.js';
+import { apiClient } from './auth.api';
 
 export const householdApi = {
   getHome: () => apiClient.request<HouseholdDto>('/home', { method: 'GET' }),
