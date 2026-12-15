@@ -3,8 +3,13 @@ import {
   AppError,
   ErrorCode,
   emailSchema,
+  loginSchema,
+  logoutSchema,
   nonEmptyStringSchema,
   normalizeEmail,
+  refreshTokenSchema,
+  registerPushTokenSchema,
+  registerSchema,
   uuidSchema,
 } from './index.js';
 
@@ -58,5 +63,41 @@ describe('@dwellio/shared', () => {
         details: { field: 'email' },
       },
     });
+  });
+
+  it('validates auth and push token schemas', () => {
+    expect(
+      registerSchema.parse({
+        name: '  Fernando ',
+        email: '  Dev@Dwellio.App ',
+        password: 'StrongPassword123',
+      }),
+    ).toEqual({
+      name: 'Fernando',
+      email: 'dev@dwellio.app',
+      password: 'StrongPassword123',
+    });
+
+    expect(() =>
+      registerSchema.parse({
+        name: 'Fernando',
+        email: 'dev@dwellio.app',
+        password: 'short',
+      }),
+    ).toThrow();
+
+    expect(
+      loginSchema.parse({ email: 'DEV@Dwellio.App', password: 'any' }),
+    ).toEqual({ email: 'dev@dwellio.app', password: 'any' });
+
+    expect(refreshTokenSchema.parse({ refreshToken: 'tok-123' })).toEqual({
+      refreshToken: 'tok-123',
+    });
+    expect(logoutSchema.parse({ refreshToken: 'tok-123' })).toEqual({
+      refreshToken: 'tok-123',
+    });
+    expect(
+      registerPushTokenSchema.parse({ expoPushToken: 'ExponentPushToken[abc]' }),
+    ).toEqual({ expoPushToken: 'ExponentPushToken[abc]' });
   });
 });

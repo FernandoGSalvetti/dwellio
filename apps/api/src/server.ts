@@ -1,9 +1,32 @@
 import 'dotenv/config';
 import { buildApp } from './app.js';
 import { loadEnv } from './config/env.js';
+import { createDb } from './db/index.js';
+import { DrizzleAuthRepository } from './repositories/auth.repository.js';
+import { DrizzlePushTokenRepository } from './repositories/push-token.repository.js';
+import { AuthService } from './services/auth.service.js';
+import { CryptoService } from './services/crypto.service.js';
+import { JwtService } from './services/jwt.service.js';
+import { PasswordService } from './services/password.service.js';
+import { PushTokenService } from './services/push-token.service.js';
 
 const env = loadEnv();
-const app = buildApp();
+const { db } = createDb(env.DATABASE_URL);
+const cryptoService = new CryptoService(env.ENCRYPTION_KEY, env.ENCRYPTION_HMAC_KEY);
+const passwordService = new PasswordService();
+const jwtService = new JwtService(env.JWT_ACCESS_SECRET, env.JWT_ACCESS_TTL);
+const authRepository = new DrizzleAuthRepository(db);
+const authService = new AuthService({
+  authRepository,
+  cryptoService,
+  passwordService,
+  jwtService,
+  refreshTokenTtlDays: env.REFRESH_TOKEN_TTL_DAYS,
+});
+const pushTokenRepository = new DrizzlePushTokenRepository(db);
+const pushTokenService = new PushTokenService(pushTokenRepository);
+
+const app = buildApp({ authService, pushTokenService, jwtService });
 
 const server = app
   .listen({ port: env.PORT, host: '0.0.0.0' })
